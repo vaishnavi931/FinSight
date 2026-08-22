@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { Eye, EyeOff, AlertCircle } from 'lucide-react';
 import { documentService } from '../services/api';
 
@@ -33,10 +33,6 @@ export default function Login() {
 
   const handleForgot = () => {
     alert("Password recovery is currently disabled. Please contact the administrator.");
-  };
-
-  const handleSignup = () => {
-    alert("New account registration is currently restricted. Please use the seeded admin demo user credentials:\n\nUsername: admin\nPassword: admin123");
   };
 
   return (
@@ -206,16 +202,23 @@ export default function Login() {
         </div>
 
         {/* Footer */}
-        <div className="text-center text-xs mt-6" style={{ color: '#64748B' }}>
-          Don't have an account?{' '}
-          <button 
-            onClick={handleSignup} 
-            className="font-semibold" 
-            style={{ color: '#2563EB', border: 'none', background: 'none', cursor: 'pointer', padding: 0 }}
-          >
-            Sign up
-          </button>
-        </div>
+        <div
+  className="text-center text-xs mt-6"
+  style={{ color: '#64748B' }}
+>
+  Don't have an account?{' '}
+
+  <Link
+    to="/signup"
+    className="font-semibold"
+    style={{
+      color: '#2563EB',
+      textDecoration: 'none'
+    }}
+  >
+    Sign up
+  </Link>
+</div>
       </div>
     </div>
   );

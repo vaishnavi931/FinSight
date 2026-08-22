@@ -200,10 +200,10 @@ def extract_bank_statement(text: str) -> dict:
             r'(\d{4}[-./]\d{2}[-./]\d{2}[\s]*to[\s]*\d{4}[-./]\d{2}[-./]\d{2})'
         ],
         "Opening Balance": [
-            r'(?:Opening|Previous|Start|Opening\s*Credit)\s*Balance[\s:]*([\d.,]+)'
+            r'(?:Opening|Previous|Start|Opening\s*Credit)\s*Balance[\s:]*(?:INR|Rs\.?|₹|\$)?\s*([\d.,]+)'
         ],
         "Closing Balance": [
-            r'(?:Closing|Ending|Current|Closing\s*Credit)\s*Balance[\s:]*([\d.,]+)'
+            r'(?:Closing|Ending|Current|Closing\s*Credit)\s*Balance[\s:]*(?:INR|Rs\.?|₹|\$)?\s*([\d.,]+)'
         ]
     }
     
@@ -241,8 +241,11 @@ def extract_bank_statement(text: str) -> dict:
     # Transactions
     transactions = []
     lines = text.split('\n')
-    date_pattern = re.compile(r'^(\d{1,4}[-/]\d{1,2}[-/]\d{1,4}|\d{2}\s[A-Za-z]{3}\s\d{4})')
-    
+    date_pattern = re.compile(
+        r'^(\d{1,4}[-/]\d{1,2}[-/]\d{1,4}'
+        r'|\d{2}[-/][A-Za-z]{3}[-/]\d{4}'
+        r'|\d{2}\s[A-Za-z]{3}\s\d{4})'
+    )    
     for line in lines:
         line = line.strip()
         if not line or "--- PAGE" in line or "STATEMENT" in line:
