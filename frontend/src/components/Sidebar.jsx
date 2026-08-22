@@ -83,7 +83,7 @@ export default function Sidebar() {
             RB
           </div>
           <div>
-            <div className="font-medium" style={{ fontSize: '13px' }}>Radhika B.</div>
+            <div className="font-medium" style={{ fontSize: '13px' }}>Anushkaa P.</div>
             <div style={{ fontSize: '11px', color: '#829AB1' }}>Analyst</div>
           </div>
         </div>
